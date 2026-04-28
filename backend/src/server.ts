@@ -1,8 +1,12 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { connecDB } from './config/db';
 
 dotenv.config();
+
+// Connect to Database
+connecDB();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
