@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { connectDB } from './config/db';
 import authRoutes from './routes/authRoutes';
 import borrowerRoutes from './routes/borrowerRoutes';
+import dashboardRoutes from './routes/dashboardRoutes';
 import path from 'node:path';
 
 dotenv.config();
@@ -23,6 +24,8 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads')));  // for
 // Routes
 app.use('/api/auth', authRoutes)
 app.use('/api/borrower', borrowerRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+      
 
 // Basic Route
 app.get('/', (req: Request, res: Response) => {
