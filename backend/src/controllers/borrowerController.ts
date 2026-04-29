@@ -82,3 +82,16 @@ export const applyForLoan = async (req: AuthRequest, res: Response): Promise<voi
         res.status(500).json({ message: 'Server Error', error });
     }
 };
+
+export const getMyLoan = async (req: AuthRequest, res: Response): Promise<void> => {
+    try {
+        const loan = await Loan.findOne({ borrower: req.user?._id });
+        if (!loan) {
+            res.status(404).json({ message: 'No active loan application found.' });
+            return;
+        }
+        res.json({ loan });
+    } catch (error) {
+        res.status(500).json({ message: 'Server Error fetching your loan status.' });
+    }
+};

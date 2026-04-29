@@ -1,7 +1,7 @@
 import express from 'express';
 import multer from "multer";
 import path from 'path';
-import { applyForLoan, checkEligibility } from '../controllers/borrowerController';
+import { applyForLoan, checkEligibility, getMyLoan } from '../controllers/borrowerController';
 import { protect, AuthRequest } from '../middlewares/authMiddleware';
 import { authorize } from '../middlewares/rbacMiddleware';
 import { UserRole } from '../models/User';
@@ -37,5 +37,6 @@ const upload = multer({
 
 router.post('/check-eligibility', protect, authorize(UserRole.BORROWER), checkEligibility);
 router.post('/apply', protect, authorize(UserRole.BORROWER), upload.single('salarySlip'), applyForLoan);
+router.get('/my-loan', protect, authorize(UserRole.BORROWER), getMyLoan);
 
 export default router;
