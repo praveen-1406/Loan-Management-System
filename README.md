@@ -2,6 +2,8 @@
 
 A comprehensive platform designed to handle the entire lifecycle of a loan, from borrower application and automated eligibility checking to executive approval, fund disbursement, and payment collection.
 
+# [Live Link](https://loan-management-system-three.vercel.app)
+
 ## Tech Stack
 - **Frontend:** Next.js (App Router), React, Tailwind CSS (v4), Axios
 - **Backend:** Node.js, Express.js, TypeScript, Mongoose
@@ -17,7 +19,7 @@ A comprehensive platform designed to handle the entire lifecycle of a loan, from
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/praveen-1406/Loan-Management-System
 cd LMS
 ```
 
