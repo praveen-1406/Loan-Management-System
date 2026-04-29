@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import axios from "axios";
+import api from "@/lib/axios";
 import Step1PersonalDetails from "./components/Step1PersonalDetails";
 import Step2Upload from "./components/Step2Upload";
 import Step3Config from "./components/Step3Config";
@@ -44,12 +44,7 @@ export default function ApplyPage() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
-      await axios.post(
-        "http://localhost:5000/api/borrower/check-eligibility",
-        personalDetails,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await api.post("/borrower/check-eligibility", personalDetails);
       setStep(2); // Passed BRE! Move to upload
     } catch (err: any) {
       setError(err.response?.data?.message || "Eligibility check failed");
@@ -76,7 +71,6 @@ export default function ApplyPage() {
     setLoading(true);
 
     try {
-      const token = localStorage.getItem("token");
       const formData = new FormData();
       formData.append("pan", personalDetails.pan);
       formData.append("dob", personalDetails.dob);
@@ -86,11 +80,8 @@ export default function ApplyPage() {
       formData.append("tenureDays", loanConfig.tenureDays.toString());
       if (salarySlip) formData.append("salarySlip", salarySlip);
 
-      await axios.post("http://localhost:5000/api/borrower/apply", formData, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
+      await api.post("/borrower/apply", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
 
       alert("Loan Application Submitted Successfully!");

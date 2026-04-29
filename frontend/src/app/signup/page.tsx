@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import axios from "axios";
+import api from "@/lib/axios";
 import { Lock, Mail, User, Briefcase } from "lucide-react";
 import Link from "next/link";
 
@@ -27,7 +27,7 @@ export default function SignupPage() {
     setLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:5000/api/auth/signup", formData);
+      const response = await api.post("/auth/signup", formData);
 
       // Save token and role to localStorage
       localStorage.setItem("token", response.data.token);

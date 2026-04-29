@@ -51,7 +51,7 @@ export const updateLoanStatus = async (req: AuthRequest, res: Response): Promise
         const { loanId } = req.params;
         const { status } = req.body; // Approved, Rejected, Disbursed
 
-        const loan = await Loan.findByIdAndUpdate(loanId, { status }, { new: true });
+        const loan = await Loan.findByIdAndUpdate(loanId, { status }, { returnDocument: 'after' });
         if (!loan) {
             res.status(404).json({ message: 'Loan not found' });
             return;
