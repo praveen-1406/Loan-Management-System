@@ -4,6 +4,8 @@ A comprehensive platform designed to handle the entire lifecycle of a loan, from
 
 # [Live Link](https://loan-management-system-three.vercel.app)
 
+# [Walkthrough Video](https://drive.google.com/file/d/11Z5SPt9m7HdJwblQ2yq6od8bLB1uhCRq/view?usp=sharing)
+
 ## Tech Stack
 - **Frontend:** Next.js (App Router), React, Tailwind CSS (v4), Axios
 - **Backend:** Node.js, Express.js, TypeScript, Mongoose
